@@ -1,13 +1,129 @@
-<body style="background-color: #1a1a1a; color: white;">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0d10">
+<title>Privacy | Miixu ❄️</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
+<style>
+@font-face{font-family:"Pixelify Sans";src:url("../assets/fonts/PixelifySans-Variable.ttf") format("truetype");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Silkscreen";src:url("../assets/fonts/Silkscreen-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--panel:#17191d;--panel-dark:#0e1013;--ice:#f1f3f5;--blue:#3b414a;--accent:#93b7ea;--muted:#a4abb5;--name-shadow:#3d444f;
+  --pix:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;--lab:"Silkscreen","Pixelify Sans",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;color:var(--ice);font-family:var(--pix);font-size:1.08rem;line-height:1.6;padding:56px 22px 90px;
+  background:linear-gradient(#0c0d10 0 14%,#101216 14% 28%,#14171c 28% 42%,#181c22 42% 56%,#1d222a 56% 70%,#232932 70% 84%,#2a313b 84%) fixed}
+::selection{background:var(--accent);color:#101317}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:#fff}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+code{font-family:var(--lab);font-size:.78rem;background:var(--panel-dark);padding:1px 6px;box-shadow:0 0 0 2px var(--blue)}
+main{width:min(100%,760px);margin:0 auto;display:flex;flex-direction:column;gap:48px}
+header{display:flex;flex-direction:column;gap:14px;margin-bottom:6px}
+.back{font-family:var(--lab);font-size:.8rem;letter-spacing:.08em;text-decoration:none;width:max-content}
+h1{font-size:clamp(2.6rem,10vw,3.8rem);line-height:1;font-weight:700;text-shadow:4px 4px 0 var(--name-shadow)}
+.sub{color:var(--muted)}
+.box{position:relative;padding:42px 30px 30px;
+  background:conic-gradient(rgba(255,255,255,.03) 25%,transparent 0 50%,rgba(255,255,255,.03) 0 75%,transparent 0) 0 0/8px 8px,var(--panel);
+  box-shadow:0 -4px 0 0 var(--ice),0 4px 0 0 var(--ice),-4px 0 0 0 var(--ice),4px 0 0 0 var(--ice),inset 4px 4px 0 0 rgba(255,255,255,.05),inset -4px -4px 0 0 rgba(0,0,0,.3);
+  filter:drop-shadow(6px 6px 0 rgba(0,0,0,.4))}
+.tag{position:absolute;top:-25px;left:20px;padding:2px 12px;background:var(--tc);color:var(--tt);font-weight:700;font-size:1.1rem;line-height:1.3;
+  box-shadow:0 -3px 0 0 var(--tc),0 3px 0 0 var(--tc),-3px 0 0 0 var(--tc),3px 0 0 0 var(--tc)}
+.box{--tc:var(--ice);--tt:#101317}
+.box p+p,.box ul,.box p+ul,.box ul+p{margin-top:.85em}
+ul{list-style:none}
+li{position:relative;padding-left:22px}
+li+li{margin-top:.45em}
+li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:var(--accent)}
+.svc{margin-top:22px;padding-top:22px;background:repeating-linear-gradient(90deg,var(--blue) 0 8px,transparent 8px 12px) top/100% 4px no-repeat}
+.svc:first-of-type{margin-top:12px}
+.svc h3{font-size:1.2rem;line-height:1.2}
+.svc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin-top:10px}
+.svc dt{color:var(--muted)}
+.svc dd{margin:0}
+.small{color:var(--muted);font-size:.95rem}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;font-size:1.1rem}
+@media (max-width:520px){.box{padding:40px 22px 26px}.svc dl{grid-template-columns:1fr}.svc dt{margin-top:6px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="back" href="../">← Back to Miixu ❄️</a>
+    <h1>Privacy</h1>
+    <p class="sub">Last updated: 29 November 2026</p>
+  </header>
 
-</body><h1><b>Privacy Policy</b></h1>
+  <section class="box">
+    <h2 class="tag">The short version</h2>
+    <p>This website does not track you. There are no analytics, no advertising, no tracking pixels, no fingerprinting, no cookies, no accounts, no contact forms and no comments. I do not collect, store or sell any personal data about visitors.</p>
+    <p>Everything on the page (the animated background, the clickable details, the layout) runs locally in your browser. The only things that leave your browser are requests to the third-party services listed below. They are needed to show live information such as my Discord status and my latest GitHub projects.</p>
+  </section>
 
-This website does <b>not collect, store, or process any personal data</b> from its visitors.<br>
-<b>No cookies, tracking scripts, or analytics tools of any kind</b> are used on this site.<br><br>
-This website contains <b>links to external platforms</b>, including social media profiles.<br>
-When you click on one of these links, you will be redirected to a third-party website.<br>
-I am <b>not responsible for the content, privacy practices, or data handling</b> of any external platform.<br>
-Please refer to the respective platform's own privacy policy for information on how they handle your data.<br><br>
-By visiting this website, <b>no information about you is collected or stored in any way</b>.<br><br>
 
-<i>Last updated: April 2nd 2026</i>
+  <section class="box">
+    <h2 class="tag">Hosting</h2>
+    <p>This website is hosted on GitHub Pages, a service of GitHub, Inc. Like every web server, the host may process technical data when you open a page (IP address, date and time, requested address, browser and device information, referrer) and keep it in server logs for security and operation. I do not receive these logs, cannot see them and have no influence on them. Details are in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub’s Privacy Statement</a>.</p>
+    <p>All fonts and icons on this site are hosted on the site itself. Nothing is loaded from Google or from any other font or icon service.</p>
+  </section>
+
+  <section class="box">
+    <h2 class="tag">What stays on your device</h2>
+    <p>This site sets no cookies. It uses your browser’s local storage for two small cache entries, only to load faster and to stay within the request limits of the services below:</p>
+    <ul>
+      <li><code>gh3:m1ixu</code> holds the list of my latest GitHub projects (reused for up to 30 minutes).</li>
+      <li><code>appicons1</code> holds web addresses of game icons from Discord.</li>
+    </ul>
+    <p>They contain no personal data about you, are never sent anywhere and are not used to recognise you. You can delete them at any time by clearing the site data in your browser settings.</p>
+  </section>
+
+  <section class="box">
+    <h2 class="tag">Third-party services</h2>
+    <p>When you open the page, your browser contacts the services below directly. By nature of the internet, every one of these requests transmits your IP address, browser and device information, and usually the address of this page to the provider. I never see or receive this data. If you block these requests (for example with a content blocker), the rest of the page still works.</p>
+    <div class="svc"><h3>GitHub API</h3><dl><dt>Provider</dt><dd>GitHub, Inc. (api.github.com)</dd><dt>Used for</dt><dd>Showing my latest public projects and their latest commit messages.</dd><dt>When</dt><dd>Automatically when the page opens, at most every 30 minutes per browser (see above).</dd><dt>More</dt><dd><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub Privacy Statement</a></dd></dl></div>
+    <div class="svc"><h3>Lanyard</h3><dl><dt>Provider</dt><dd>Lanyard, a community-run service (api.lanyard.rest)</dd><dt>Used for</dt><dd>Showing my Discord status, profile details and current activity (games, music). Data about you is not part of this, only data about my own account.</dd><dt>When</dt><dd>Automatically when the page opens. A live connection stays open while the page is open and reconnects if it drops.</dd><dt>More</dt><dd><a href="https://github.com/Phineas/lanyard" rel="noopener noreferrer">Lanyard on GitHub</a></dd></dl></div>
+    <div class="svc"><h3>Discord</h3><dl><dt>Provider</dt><dd>Discord Inc. (cdn.discordapp.com, media.discordapp.net, discord.com)</dd><dt>Used for</dt><dd>My avatar, server tag badge, emoji, game icons and the artwork of what I am playing.</dd><dt>When</dt><dd>Automatically, but only for images that are actually shown.</dd><dt>More</dt><dd><a href="https://discord.com/privacy" rel="noopener noreferrer">Discord Privacy Policy</a></dd></dl></div>
+    <div class="svc"><h3>Spotify</h3><dl><dt>Provider</dt><dd>Spotify AB (image servers such as scdn.co)</dd><dt>Used for</dt><dd>The cover art of the song I am currently listening to.</dd><dt>When</dt><dd>Only while a song is displayed.</dd><dt>More</dt><dd><a href="https://www.spotify.com/legal/privacy-policy/" rel="noopener noreferrer">Spotify Privacy Policy</a></dd></dl></div>
+
+    <p class="small">Where the GDPR applies, this technical processing is based on Art. 6(1)(f) GDPR, my legitimate interest in running a personal website with live profile information.</p>
+  </section>
+
+  <section class="box">
+    <h2 class="tag">Links to other websites</h2>
+    <p>The icons at the top and some links on this page lead to other websites. They are only contacted when you click a link. From then on you are on someone else’s website: I have no influence on their content or on how they handle your data, and I am not responsible for them. Please read their privacy policies:</p>
+    <ul>
+      <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://discord.com/privacy" rel="noopener noreferrer">Discord</a></li>
+      <li><a href="https://x.com/en/privacy" rel="noopener noreferrer">X</a></li>
+      <li><a href="https://www.roblox.com/info/privacy" rel="noopener noreferrer">Roblox</a></li>
+      <li><a href="https://privacycenter.instagram.com/policy" rel="noopener noreferrer">Instagram</a></li>
+      <li><a href="https://www.tiktok.com/legal/page/eea/privacy-policy/en" rel="noopener noreferrer">TikTok</a></li>
+      <li><a href="https://www.spotify.com/legal/privacy-policy/" rel="noopener noreferrer">Spotify</a></li>
+    </ul>
+    <p>I regularly check my links, but I cannot monitor every change on external sites. If you notice a problem, please tell me and I will look into it.</p>
+  </section>
+
+  <section class="box">
+    <h2 class="tag">Email</h2>
+    <p>If you write to me at <a href="mailto:meow@miixu.com">meow@miixu.com</a>, I receive your email address and whatever you send. I use it only to reply to you, I do not pass it on, and I delete it on request.</p>
+  </section>
+
+  <section class="box">
+    <h2 class="tag">Your rights</h2>
+    <p>Because this website does not collect personal data, there is usually nothing on my side to look up or delete. For data I might hold (for example emails you sent me) you have the rights granted by the GDPR: access, rectification, erasure, restriction of processing, data portability and objection. For data processed by the third parties above, please contact them directly.</p>
+    <p>You also have the right to complain to the Austrian data protection authority (Datenschutzbehörde), Barichgasse 40–42, 1030 Vienna, <a href="https://www.dsb.gv.at" rel="noopener noreferrer">dsb.gv.at</a>.</p>
+  </section>
+
+  <section class="box">
+    <h2 class="tag">Changes</h2>
+    <p>If I add or change something that affects your privacy, I will update this page and the date at the top.</p>
+  </section>
+
+  <footer>
+    <a href="../">Home</a>
+    <a href="../resources/">Resources</a>
+  </footer>
+</main>
+</body>
+</html>
