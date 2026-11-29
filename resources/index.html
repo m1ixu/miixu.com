@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0d10">
+<title>Resources | Miixu ❄️</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
+<style>
+@font-face{font-family:"Pixelify Sans";src:url("../assets/fonts/PixelifySans-Variable.ttf") format("truetype");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Silkscreen";src:url("../assets/fonts/Silkscreen-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--panel:#17191d;--panel-dark:#0e1013;--ice:#f1f3f5;--blue:#3b414a;--accent:#93b7ea;--muted:#a4abb5;--name-shadow:#3d444f;
+  --pix:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;--lab:"Silkscreen","Pixelify Sans",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;color:var(--ice);font-family:var(--pix);font-size:1.08rem;line-height:1.6;padding:56px 22px 90px;
+  background:linear-gradient(#0c0d10 0 14%,#101216 14% 28%,#14171c 28% 42%,#181c22 42% 56%,#1d222a 56% 70%,#232932 70% 84%,#2a313b 84%) fixed}
+::selection{background:var(--accent);color:#101317}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:#fff}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+code{font-family:var(--lab);font-size:.78rem;background:var(--panel-dark);padding:1px 6px;box-shadow:0 0 0 2px var(--blue)}
+main{width:min(100%,760px);margin:0 auto;display:flex;flex-direction:column;gap:48px}
+header{display:flex;flex-direction:column;gap:14px;margin-bottom:6px}
+.back{font-family:var(--lab);font-size:.8rem;letter-spacing:.08em;text-decoration:none;width:max-content}
+h1{font-size:clamp(2.6rem,10vw,3.8rem);line-height:1;font-weight:700;text-shadow:4px 4px 0 var(--name-shadow)}
+.sub{color:var(--muted)}
+.box{position:relative;padding:42px 30px 30px;
+  background:conic-gradient(rgba(255,255,255,.03) 25%,transparent 0 50%,rgba(255,255,255,.03) 0 75%,transparent 0) 0 0/8px 8px,var(--panel);
+  box-shadow:0 -4px 0 0 var(--ice),0 4px 0 0 var(--ice),-4px 0 0 0 var(--ice),4px 0 0 0 var(--ice),inset 4px 4px 0 0 rgba(255,255,255,.05),inset -4px -4px 0 0 rgba(0,0,0,.3);
+  filter:drop-shadow(6px 6px 0 rgba(0,0,0,.4))}
+.tag{position:absolute;top:-25px;left:20px;padding:2px 12px;background:var(--tc);color:var(--tt);font-weight:700;font-size:1.1rem;line-height:1.3;
+  box-shadow:0 -3px 0 0 var(--tc),0 3px 0 0 var(--tc),-3px 0 0 0 var(--tc),3px 0 0 0 var(--tc)}
+.box{--tc:var(--ice);--tt:#101317}
+.box p+p,.box ul,.box p+ul,.box ul+p{margin-top:.85em}
+ul{list-style:none}
+li{position:relative;padding-left:22px}
+li+li{margin-top:.45em}
+li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:var(--accent)}
+.svc{margin-top:22px;padding-top:22px;background:repeating-linear-gradient(90deg,var(--blue) 0 8px,transparent 8px 12px) top/100% 4px no-repeat}
+.svc:first-of-type{margin-top:12px}
+.svc h3{font-size:1.2rem;line-height:1.2}
+.svc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin-top:10px}
+.svc dt{color:var(--muted)}
+.svc dd{margin:0}
+.todo{background:var(--accent);color:#101317;padding:0 6px}
+.small{color:var(--muted);font-size:.95rem}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;font-size:1.1rem}
+@media (max-width:520px){.box{padding:40px 22px 26px}.svc dl{grid-template-columns:1fr}.svc dt{margin-top:6px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="back" href="../">← Back to Miixu ❄️</a>
+    <h1>Resources</h1>
+    <p class="sub">Everything this site uses that is not mine</p>
+  </header>
+
+  <section class="box">
+    <h2 class="tag">Fonts</h2>
+    <p>Both fonts are hosted on this site and used under the SIL Open Font License 1.1 (OFL). The license files with the copyright notices are included.</p>
+    <div class="svc"><h3>Pixelify Sans</h3><dl><dt>By</dt><dd>Stefie Justprince</dd><dt>License</dt><dd><a href="../assets/fonts/OFL-PixelifySans.txt" rel="noopener noreferrer">SIL Open Font License 1.1</a></dd><dt>Source</dt><dd><a href="https://fonts.google.com/specimen/Pixelify+Sans" rel="noopener noreferrer">Google Fonts</a></dd></dl></div>
+    <div class="svc"><h3>Silkscreen</h3><dl><dt>By</dt><dd>Jason Kottke</dd><dt>License</dt><dd><a href="../assets/fonts/OFL-Silkscreen.txt" rel="noopener noreferrer">SIL Open Font License 1.1</a></dd><dt>Source</dt><dd><a href="https://fonts.google.com/specimen/Silkscreen" rel="noopener noreferrer">Google Fonts</a></dd></dl></div>
+
+    <p class="small">More about the license: <a href="https://openfontlicense.org" rel="noopener noreferrer">openfontlicense.org</a></p>
+  </section>
+
+  <section class="box">
+    <h2 class="tag">Icons and logos</h2>
+    <p>The brand icons in the social links are from <a href="https://simpleicons.org" rel="noopener noreferrer">Simple Icons</a> and are released under <a href="https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md" rel="noopener noreferrer">CC0 1.0 Universal</a>. Credit is not required, but it is given anyway.</p>
+    <ul>
+      <li><a href="https://github.com" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://discord.com" rel="noopener noreferrer">Discord</a></li>
+      <li><a href="https://x.com" rel="noopener noreferrer">X</a></li>
+      <li><a href="https://www.roblox.com" rel="noopener noreferrer">Roblox</a></li>
+      <li><a href="https://www.instagram.com" rel="noopener noreferrer">Instagram</a></li>
+      <li><a href="https://www.tiktok.com" rel="noopener noreferrer">TikTok</a></li>
+    </ul>
+    <p>The email icon was drawn for this site.</p>
+    <p class="small">All logos and brand names are trademarks of their respective owners. This website is not affiliated with, sponsored by or endorsed by GitHub, Discord, X Corp., Roblox Corporation, Meta, TikTok or Spotify.</p>
+  </section>
+
+  <section class="box">
+    <h2 class="tag">Live data</h2>
+    <p>The live parts of this page use these services. You can read what data they receive in the <a href="../privacy/" rel="noopener noreferrer">privacy policy</a>.</p>
+    <ul>
+      <li><a href="https://github.com/Phineas/lanyard" rel="noopener noreferrer">Lanyard</a> provides my Discord presence (status, activity, profile details).</li>
+      <li><a href="https://docs.github.com/en/rest" rel="noopener noreferrer">GitHub REST API</a> provides my latest public projects.</li>
+      <li><a href="https://discord.com" rel="noopener noreferrer">Discord</a> provides avatars, emoji, server tag badges and game icons.</li>
+      <li><a href="https://www.spotify.com" rel="noopener noreferrer">Spotify</a> provides cover art for the song shown. Titles, artists and covers belong to their respective artists and rights holders.</li>
+    </ul>
+  </section>
+
+  <section class="box">
+    <h2 class="tag">About this site</h2>
+    <p>Design, text and content by Miixu. The website’s code was written with the help of an AI assistant (Claude by Anthropic), and so was the pixel-art background scene (sleigh, trees, cabin, snowman, deer and fox), which is drawn in code.</p>
+    <p>No frameworks or JavaScript libraries are used. Unless noted otherwise, the texts on this site are © 2026 Miixu.</p>
+  </section>
+
+  <section class="box">
+    <h2 class="tag">Corrections and removal</h2>
+    <p>If something is credited wrongly, or you would like something changed or removed, please email <a href="mailto:meow@miixu.com">meow@miixu.com</a> and I will fix it.</p>
+  </section>
+
+  <footer>
+    <a href="../">Home</a>
+    <a href="../privacy/">Privacy</a>
+  </footer>
+</main>
+</body>
+</html>
