@@ -1,252 +1,738 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101014">
-  <title>Miixu's Café</title>
-  <link rel="icon" type="image/x-icon" href="/assets/favicon.gif">
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #121212;
-      --pink: #fe5c8f;
-      --white: #fff8fc;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0d10">
+<title>Miixu ❄️</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
+<link rel="preload" href="assets/fonts/PixelifySans-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/Silkscreen-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Pixelify Sans";src:url("assets/fonts/PixelifySans-Variable.ttf") format("truetype");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Silkscreen";src:url("assets/fonts/Silkscreen-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Silkscreen";src:url("assets/fonts/Silkscreen-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+:root{
+  color-scheme:dark;
+  --panel:#12201b;--ice:#f2f5f0;--blue:#2f4a3f;--accent:#ffcf5c;--text:#f2f5f0;--muted:#a3b3ab;--red:#d64545;--green:#2f9e5b;
+  --pix:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --lab:"Silkscreen","Pixelify Sans",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;min-height:100dvh;background:#0c0d10;color:var(--text);
+  font-family:var(--pix);font-size:1.1rem;line-height:1.5;overflow-x:hidden;
+  padding:max(124px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(150px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));
+}
+::selection{background:var(--accent);color:#101317}
 
-    * { box-sizing: border-box; }
+.sky{position:fixed;inset:0;z-index:-3;
+  background:linear-gradient(#0c0d10 0 14%,#101216 14% 28%,#14171c 28% 42%,#181c22 42% 56%,#1d222a 56% 70%,#232932 70% 84%,#2a313b 84%)}
+.scene{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;image-rendering:crisp-edges;image-rendering:pixelated}
 
-    html, body {
-      width: 100%;
-      min-width: 100%;
-      height: 100%;
-      min-height: 100%;
-      margin: 0;
-      overflow: hidden;
-      background: var(--bg);
-    }
+.notch{box-shadow:0 calc(var(--b,4px)*-1) 0 0 var(--bc,var(--ice)),0 var(--b,4px) 0 0 var(--bc,var(--ice)),calc(var(--b,4px)*-1) 0 0 0 var(--bc,var(--ice)),var(--b,4px) 0 0 0 var(--bc,var(--ice))}
+.pop{filter:drop-shadow(6px 6px 0 rgba(0,0,0,.4))}
 
-    body {
-      display: grid;
-      place-items: center;
-      color: var(--white);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
+main{width:min(100%,620px);margin:0 auto;display:flex;flex-direction:column;gap:58px}
 
-    #emoji-field {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 0;
-      contain: strict;
-    }
+header{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;--st:#7b8aa6}
+header[data-status=online]{--st:#06d6a0}header[data-status=idle]{--st:#ffd166}header[data-status=dnd]{--st:#ef476f}
+.portrait{position:relative;width:132px;height:132px;padding:6px;background:var(--panel);--b:6px;animation:bob 1.6s steps(1) infinite}
+.portrait img,.portrait .ph{width:100%;height:100%;object-fit:cover;display:block;background:#101317}
+.portrait .ph{display:grid;place-items:center;font-size:3.4rem;font-weight:700;color:var(--ice)}
+@keyframes bob{50%{transform:translateY(-4px)}}
+h1{font-size:clamp(2.8rem,12vw,4.4rem);font-weight:700;line-height:1;letter-spacing:.02em;color:var(--ice);text-shadow:4px 4px 0 #a93036}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:2px}
+.socials a{width:50px;height:50px;display:grid;place-items:center;background:var(--panel);color:var(--ice);text-decoration:none}
+.socials a:hover{transform:translateY(-4px);color:var(--accent);--bc:var(--accent)}
+.socials img,.socials svg{width:24px;height:24px;display:block}
+.socials img{filter:brightness(0) invert(1)}
+.socials svg{fill:#fff}
+@media (max-width:420px){.socials{gap:12px}.socials a{width:46px;height:46px}}
 
-    .emoji {
-      position: absolute;
-      left: 0;
-      top: 0;
-      line-height: 1;
-      white-space: nowrap;
-      user-select: none;
-      -webkit-user-select: none;
-      will-change: transform;
-      opacity: var(--opacity);
-      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-      animation: drift var(--duration) linear var(--delay) infinite;
-      transform: translate3d(-15vw, 0, 0);
-    }
+@keyframes blink{50%{opacity:.25}}
+.acts{display:flex;flex-direction:column;gap:20px;width:min(100%,440px);text-align:left}
+.act{display:flex;gap:14px;align-items:center;padding:12px 14px;background:var(--panel)}
+.act img,.act .noart{width:56px;height:56px;object-fit:cover;flex:none;background:#0c1511}
+.act .noart{display:grid;place-items:center;color:var(--muted)}
+.act .noart svg{width:32px;height:24px;fill:currentColor;shape-rendering:crispEdges}
+.act .txt{min-width:0;flex:1;display:flex;flex-direction:column}
+.act .verb{font-family:var(--lab);font-size:.68rem;color:var(--accent);letter-spacing:.04em}
+.act .t{font-weight:700;color:var(--ice);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act a.t:hover{color:var(--accent)}
+.act .s{color:var(--muted);font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:10px;margin-top:8px;box-shadow:0 0 0 2px var(--blue);overflow:hidden;background:repeating-linear-gradient(90deg,#0e1013 0 6px,#1d2127 6px 8px)}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 8px)}
 
-    @keyframes drift {
-      from { transform: translate3d(-15vw, 0, 0) rotate(-12deg); }
-      to   { transform: translate3d(115vw, 0, 0) rotate(12deg); }
-    }
+.box{position:relative;padding:42px 32px 32px;
+  background:conic-gradient(rgba(255,255,255,.03) 25%,transparent 0 50%,rgba(255,255,255,.03) 0 75%,transparent 0) 0 0/8px 8px,var(--panel);
+  box-shadow:0 -4px 0 0 var(--ice),0 4px 0 0 var(--ice),-4px 0 0 0 var(--ice),4px 0 0 0 var(--ice),inset 4px 4px 0 0 rgba(255,255,255,.05),inset -4px -4px 0 0 rgba(0,0,0,.3)}
+.box::before,.box::after{content:"";position:absolute;left:14px;right:14px;top:-13px;height:9px;pointer-events:none;
+  background:linear-gradient(#0a0d0c,#0a0d0c) 0 0/100% 2px no-repeat,repeating-linear-gradient(90deg,transparent 0 8px,var(--c1) 8px 14px,transparent 14px 54px,var(--c2) 54px 60px,transparent 60px 92px) 0 3px/100% 6px no-repeat;
+  animation:blink 1.8s steps(1) infinite}
+.box::before{--c1:#ff4d4d;--c2:#5aa9ff}
+.box::after{--c1:#ffcf5c;--c2:#4cd07d;animation-delay:.9s;background-position:0 0,23px 3px}
+.tag{position:absolute;top:-25px;left:20px;z-index:2;margin:0;padding:2px 12px;background:var(--tagc,var(--ice));color:var(--tagt,#101317);font-weight:700;font-size:1.1rem;line-height:1.3;--b:3px;--bc:var(--tagc,var(--ice))}
+#about .tag,#fursona .tag{--tagc:var(--red);--tagt:#fff}
+#projects .tag,#gallery .tag{--tagc:var(--green);--tagt:#fff}
+#favourites .tag{--tagc:var(--accent);--tagt:#101317}
+.box p{color:var(--text)}
+.box .empty{color:var(--muted)}
+.box .err{font-family:var(--lab);font-size:.7rem;margin-top:8px;color:var(--muted)}
 
-    main {
-      position: relative;
-      z-index: 1;
-      width: min(92vw, 760px);
-      padding: 2rem 1.25rem;
-      text-align: center;
-    }
+#about .about-intro{margin-bottom:26px}
+#about .about-label{display:inline-block;margin-bottom:10px;font-family:var(--lab);font-size:.62rem;letter-spacing:.13em;color:#b7d8c0}
+#about .about-intro h3{font-size:clamp(1.8rem,7vw,2.45rem);line-height:1.15;margin:0 0 14px;color:var(--ice)}
+#about .miixu{color:#e87989;text-shadow:2px 2px 0 #552832}
+#about .winter-mark{font-size:.75em;color:#b7d8c0}
+#about .about-lead{max-width:42rem;color:#c9d2cc;line-height:1.75}
+#about .about-details{display:grid;gap:15px}
+#about .about-details p{margin:0;line-height:1.75;color:#dce4df}
+#about .about-note{padding:13px 16px;border-left:3px solid #b7d8c0;background:rgba(183,216,192,.07);color:#e4ece6;border-radius:0 4px 4px 0}
+#about .note-mark{color:#e87989;margin-right:7px}
+@media(max-width:520px){#about .about-intro{margin-bottom:22px}#about .about-details{gap:13px}}
 
-    .mark {
-      display: block;
-      margin: 0 auto .8rem;
-      font-size: clamp(2rem, 7vw, 3.6rem);
-      line-height: 1;
-      filter: drop-shadow(0 0 22px rgb(254 92 143 / 28%));
-      animation: bob 3s ease-in-out infinite;
-    }
+.repos{list-style:none}
+.repos li{position:relative;padding:16px 0 16px 42px;background:repeating-linear-gradient(90deg,var(--blue) 0 8px,transparent 8px 12px) top/100% 4px no-repeat}
+.repos li:first-child{background:none;padding-top:2px}
+.repos li:last-child{padding-bottom:2px}
+.repos li::before{content:"!";position:absolute;left:4px;top:18px;width:22px;height:22px;display:grid;place-items:center;background:var(--accent);color:#101317;font-weight:700;line-height:1;--bc:var(--accent);--b:3px}
+.repos li:first-child::before{top:4px}
+.repos li::before{box-shadow:0 -3px 0 0 var(--accent),0 3px 0 0 var(--accent),-3px 0 0 0 var(--accent),3px 0 0 0 var(--accent)}
+.repos a.n{font-weight:700;font-size:1.2rem;color:var(--ice);text-decoration:none}
+.repos a.n:hover{color:var(--accent)}
+.repos .d{margin-top:2px;color:var(--muted);font-size:.98rem}
+.repos .c{margin-top:4px;color:var(--accent);font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.repos .c::before{content:"> "}
+.repos .m{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:6px;font-size:.9rem;color:var(--muted)}
+.repos .m span{display:inline-flex;align-items:center;gap:7px}
+.repos .m i{width:10px;height:10px;box-shadow:0 0 0 2px #101317}
+.more{display:block;margin-top:20px;text-align:right;font-family:var(--lab);font-size:.78rem;letter-spacing:.04em;color:var(--accent);text-decoration:none}
+.more:hover{color:var(--ice)}
 
-    h1 {
-      margin: 0;
-      font-size: clamp(2.15rem, 8.5vw, 5.3rem);
-      font-weight: 900;
-      letter-spacing: -.065em;
-      line-height: .98;
-      text-transform: uppercase;
-      text-wrap: balance;
-      text-shadow: 0 4px 28px rgb(0 0 0 / 40%);
-    }
+.lock{text-align:center;padding:44px 24px 32px}
+.soon{display:flex;align-items:center;justify-content:center;gap:14px;font-size:1.6rem;font-weight:600}
+.clock{width:42px;height:42px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:square;shape-rendering:crispEdges}
+.clock .m{transform-origin:12px 12px;animation:spin 3s steps(12) infinite}
+.clock .h{transform-origin:12px 12px;animation:spin 36s steps(12) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lock .sub{margin-top:8px;color:var(--muted);font-size:1rem}
 
-    .underline {
-      width: clamp(72px, 16vw, 124px);
-      height: 5px;
-      margin: 1.2rem auto 0;
-      border-radius: 999px;
-      background: var(--pink);
-      box-shadow: 0 0 24px rgb(254 92 143 / 38%);
-    }
+.status{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;margin-top:6px}
+.srow{display:flex;align-items:center;gap:14px;font-family:var(--lab);font-size:.84rem;letter-spacing:.16em;text-transform:uppercase;color:var(--st)}
+.srow b{display:block;width:clamp(24px,9vw,60px);height:4px;background:repeating-linear-gradient(90deg,var(--st) 0 4px,transparent 4px 8px);opacity:.75}
+.srow span{display:inline-flex;align-items:center;gap:10px}
+.srow span::before{content:"";width:10px;height:10px;background:var(--st);box-shadow:0 0 0 2px #0c1511,0 0 12px 1px var(--st)}
+header[data-status=online] .srow span::before{animation:blink 1.4s steps(1) infinite}
+.cstatus{display:flex;align-items:center;justify-content:center;gap:8px;max-width:min(100%,420px);color:var(--muted);font-size:1.02rem}
+.cstatus[hidden]{display:none}
+.cstatus img{width:20px;height:20px;flex:none}
+.cstatus .ct{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cstatus .ct::after{content:"_";color:var(--st);animation:blink 1s steps(1) infinite}
 
-    @keyframes bob {
-      0%, 100% { transform: translateY(0) rotate(-5deg); }
-      50% { transform: translateY(-7px) rotate(5deg); }
-    }
+.name{display:inline-block;cursor:pointer;-webkit-user-select:none;user-select:none}
+.name i{font-style:normal;display:inline-block;transition:transform .12s steps(2),color .12s steps(1)}
+.name i:hover{transform:translateY(-10px);color:var(--hc,#fff)}
+.name i:nth-child(1){--hc:#ff6b6b}.name i:nth-child(2){--hc:#6ee7a0}.name i:nth-child(3){--hc:#ffcf5c}.name i:nth-child(4){--hc:#7cc8ff}.name i:nth-child(5){--hc:#ff6b6b}
+.name.wave i{animation:hop .5s steps(4) both;animation-delay:calc(var(--i) * 70ms)}
+@keyframes hop{50%{transform:translateY(-16px)}}
+.name:focus-visible{outline:3px solid var(--accent);outline-offset:8px}
 
-    @media (max-width: 480px) {
-      main { width: 94vw; padding: 1.5rem .5rem; }
-      h1 { letter-spacing: -.055em; }
-      .emoji { font-size: var(--mobile-size) !important; }
-    }
+#discord .tag{--tagc:#5865f2;--tagt:#fff}
+.dp{display:flex;gap:20px;align-items:center}
+.dav{width:76px;height:76px;object-fit:cover;flex:none;background:#0c1511;box-shadow:0 0 0 3px var(--blue)}
+.dinfo{min-width:0;display:flex;flex-direction:column;gap:4px}
+.dname{font-size:1.4rem;font-weight:700;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.duser{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;color:var(--muted)}
+.guild{display:inline-flex;align-items:center;gap:5px;padding:0 6px;background:#0c1511;box-shadow:0 0 0 2px var(--blue);font-family:var(--lab);font-size:.66rem;letter-spacing:.06em;color:var(--ice)}
+.guild img{width:12px;height:12px}
+.facts{margin-top:22px;padding-top:20px;display:grid;grid-template-columns:auto 1fr;gap:8px 20px;background:repeating-linear-gradient(90deg,var(--blue) 0 8px,transparent 8px 12px) top/100% 4px no-repeat}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;color:var(--ice)}
 
-    @media (prefers-reduced-motion: reduce) {
-      .emoji, .mark { animation: none; }
-    }
-  </style>
+html{scrollbar-width:thin;scrollbar-color:#ffcf5c #0c1511}
+main>*{animation:popin .5s steps(5) both}
+main>*:nth-child(2){animation-delay:.08s}main>*:nth-child(3){animation-delay:.16s}main>*:nth-child(4){animation-delay:.24s}
+main>*:nth-child(5){animation-delay:.32s}main>*:nth-child(6){animation-delay:.4s}main>*:nth-child(7){animation-delay:.48s}
+@keyframes popin{from{opacity:0;transform:translateY(16px)}}
+.hat{position:absolute;top:-34px;left:-20px;width:78px;height:55px;z-index:2;transform:rotate(-12deg);shape-rendering:crispEdges}
+
+@media (max-width:520px){body{padding-top:max(100px,env(safe-area-inset-top))}}
+
+footer{display:flex;justify-content:center;gap:34px;padding-top:4px}
+footer a{color:var(--ice);text-decoration:none;font-size:1.2rem;font-weight:600}
+footer a::before{content:"▶ ";color:var(--accent);visibility:hidden}
+footer a:hover{color:var(--accent)}
+footer a:hover::before{visibility:visible}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <div id="emoji-field" aria-hidden="true"></div>
-  <main>
-    <span class="mark" aria-hidden="true">🚧</span>
-    <h1 style="margin-bottom: 12px;">Under Construction</h1>
-    <p style="margin-top: 0; margin-bottom: 20px; font-size: 16px; letter-spacing: 1px; font-weight: 500; opacity: 0.8;">
-    [Less than 3 days until revamp!]
-    </p>
 
+<div class="sky" aria-hidden="true"></div>
+<canvas id="scene" class="scene" aria-hidden="true"></canvas>
 
-    <div class="underline" aria-hidden="true"></div>
-  </main>
+<main>
+  <header id="hero" data-status="offline">
+    <div class="portrait notch pop">
+      <svg class="hat" viewBox="0 0 20 14" aria-hidden="true"><rect x="15" y="0" width="4" height="4" fill="#f4f1ea"/><rect x="11" y="3" width="5" height="3" fill="#d64545"/><rect x="8" y="5" width="8" height="3" fill="#d64545"/><rect x="5" y="7" width="11" height="3" fill="#d64545"/><rect x="5" y="7" width="3" height="3" fill="#a93036"/><rect x="2" y="9" width="16" height="4" fill="#f4f1ea"/></svg>
+      <img src="/assets/pfp.png" alt="Profile Picture Header, Placeholder for now until I get some good art of my Sona :3" width="120" height="120"
+           onerror="this.outerHTML='<div class=&quot;ph&quot;>M</div>'">
+    </div>
+    <h1><span class="name" id="name" role="button" tabindex="0" aria-label="Miixu, click for a surprise"><i style="--i:0">M</i><i style="--i:1">i</i><i style="--i:2">i</i><i style="--i:3">x</i><i style="--i:4">u</i> <i class="em" style="--i:5">❄️</i></span></h1>
 
-  <script>
-    (() => {
-      const field = document.getElementById("emoji-field");
+    <nav class="socials" aria-label="Social links">
+      <a class="notch pop" href="https://github.com/m1ixu" rel="noopener" aria-label="GitHub" title="GitHub"><img src="assets/icons/github.svg" alt="" width="24" height="24"></a>
+      <a class="notch pop" href="https://discord.com/users/1467915213398478932" rel="noopener" aria-label="Discord" title="Discord"><img src="assets/icons/discord.svg" alt="" width="24" height="24"></a>
+      <a class="notch pop" href="https://x.com/miixua" rel="noopener" aria-label="X" title="X"><img src="assets/icons/x.svg" alt="" width="24" height="24"></a>
+      <a class="notch pop" href="https://www.roblox.com/users/9151460858/profile" target="_blank" rel="noopener" aria-label="Roblox" title="Roblox"><img src="assets/icons/roblox.svg" alt="" width="24" height="24"></a>
+      <a class="notch pop" href="https://www.instagram.com/niphyan" rel="noopener" aria-label="Instagram" title="Instagram"><img src="assets/icons/instagram.svg" alt="" width="24" height="24"></a>
+      <a class="notch pop" href="https://www.tiktok.com/@niphye" rel="noopener" aria-label="TikTok" title="TikTok"><img src="assets/icons/tiktok.svg" alt="" width="24" height="24"></a>
+      <a class="notch pop" href="mailto:meow@miixu.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 5h20v14H2V5Zm2 2v.5l8 5.5 8-5.5V7H4Zm16 3.4-8 5.5-8-5.5V17h16v-6.6Z"/></svg></a>
+    </nav>
 
-const emojis = [
-  "😀","😃","😄","😁","😆","😅","🤣","😂","🙂","🙃","🫠","😉","😊","😇",
-  "🥰","😍","🤩","😘","😗","☺️","😚","😙","🥲","😋","😛","😜","🤪","😝",
-  "🤑","🤗","🤭","🫢","🫣","🤫","🤔","🫡","🤐","🤨","😐","😑","😶","🫥",
-  "😏","😒","🙄","😬","😮‍💨","🤥","🫨","😌","😔","😪","🤤","😴","😷","🤒",
-  "🤕","🤢","🤮","🤧","🥵","🥶","🥴","😵","🤯","🥳","🥸","😎","🤓","🧐",
-  "😕","🫤","😟","🙁","☹️","😮","😯","😲","😳","🥺","🥹","😦","😧","😨",
-  "😰","😥","😢","😭","😱","😖","😣","😞","😓","😩","😫","🥱","😤","😡",
-  "😠","🤬","😈","👿","💀","☠️","💩","🤡","👹","👺","👻","👽","👾","🤖",
-  "😺","😸","😹","😻","😼","😽","🙀","😿","😾","🙈","🙉","🙊",
-  "💋","💌","💘","💝","💖","💗","💓","💞","💕","💟","❣️","💔",
-  "❤️","🩷","🧡","💛","💚","💙","🩵","💜","🤎","🖤","🩶","🤍",
-  "💯","💢","💥","💫","💦","💨","💬","💭","💤",
-  "👋","🤚","🖐️","✋","🖖","🫱","🫲","🫳","🫴","👌","🤌","🤏",
-  "✌️","🤞","🫰","🤟","🤘","🤙","👈","👉","👆","👇","☝️","🫵",
-  "👍","👎","✊","👊","🤛","🤜","👏","🙌","🫶","👐","🤲","🤝","🙏",
-  "✍️","💅","🤳","💪","🦾","🦿","🦵","🦶","👂","🦻","👃","🧠",
-  "🫀","🫁","🦷","🦴","👀","👁️","👅","👄","🫦",
-  "👶","🧒","👦","👧","🧑","👱","👨","🧔","🧔‍♂️","👨‍🦰","👨‍🦱",
-  "👨‍🦳","👨‍🦲","👩","🧓","👴","👵","🙍","🙎","🙅","🙆","💁","🙋",
-  "🧏","🙇","🤦","🤷","🧑‍💻","👨‍💻","👩‍💻","🧑‍🎨","👨‍🎨","👩‍🎨",
-  "🧑‍🚀","👨‍🚀","👩‍🚀","🧑‍🎤","👮","🕵️","💂","🥷","👷","🫅","🤴",
-  "👸","👳","👲","🧕","🤵","👰","🤰","🫃","🫄","🤱","👼","🎅","🤶",
-  "🧑‍🎄","🦸","🦹","🧙","🧚","🧛","🧜","🧝","🧞","🧟","💆","💇",
-  "🚶","🧍","🧎","🏃","💃","🕺","👯","🧖","🧗","🤺","🏇","⛷️","🏂",
-  "🏌️","🏄","🚣","🏊","⛹️","🏋️","🚴","🚵","🤸","🤼","🤽","🤾",
-  "🤹","🧘","🛀","🛌","🧑‍🤝‍🧑","🫂",
-  "🐵","🐒","🦍","🦧","🐶","🐕","🦮","🐕‍🦺","🐩","🐺","🦊","🦝",
-  "🐱","🐈","🐈‍⬛","🦁","🐯","🐅","🐆","🐴","🫎","🫏","🐎","🦄",
-  "🦓","🦌","🦬","🐮","🐂","🐃","🐄","🐷","🐖","🐗","🐽","🐏","🐑",
-  "🐐","🐪","🐫","🦙","🦒","🐘","🦣","🦏","🦛","🐭","🐁","🐀","🐹",
-  "🐰","🐇","🐿️","🦫","🦔","🦇","🐻","🐻‍❄️","🐨","🐼","🦥","🦦",
-  "🦨","🦘","🦡","🐾","🦃","🐔","🐓","🐣","🐤","🐥","🐦","🐧",
-  "🕊️","🦅","🦆","🦢","🦉","🦤","🪶","🦩","🦚","🦜","🪽","🐦‍⬛",
-  "🪿","🐸","🐊","🐢","🦎","🐍","🐲","🐉","🦕","🦖","🐳","🐋",
-  "🐬","🦭","🐟","🐠","🐡","🦈","🐙","🐚","🪸","🪼","🦀","🦞",
-  "🦐","🦑","🦪","🐌","🦋","🐛","🐜","🐝","🪲","🐞","🦗","🪳",
-  "🕷️","🦂","🦟","🪰","🪱",
-  "🌸","💮","🪷","🌹","🥀","🌺","🌻","🌼","🌷","🪻","🌱","🪴",
-  "🌲","🌳","🌴","🌵","🌾","🌿","☘️","🍀","🍁","🍂","🍃","🍄",
-  "🌰","🍇","🍈","🍉","🍊","🍋","🍋‍🟩","🍌","🍍","🥭","🍎","🍏",
-  "🍐","🍑","🍒","🍓","🫐","🥝","🍅","🫒","🥥","🥑","🍆","🥔",
-  "🥕","🌽","🌶️","🫑","🥒","🥬","🥦","🧄","🧅","🥜","🫘","🫚","🫛",
-  "🍞","🥐","🥖","🫓","🥨","🥯","🥞","🧇","🧀","🍖","🍗","🥩","🥓",
-  "🍔","🍟","🍕","🌭","🥪","🌮","🌯","🫔","🥙","🧆","🥚","🍳",
-  "🥘","🍲","🫕","🥣","🥗","🍿","🧈","🥫","🍱","🍘","🍙","🍚",
-  "🍛","🍜","🍝","🍠","🍢","🍣","🍤","🍥","🥮","🍡","🥟","🥠",
-  "🥡","🍦","🍧","🍨","🍩","🍪","🎂","🍰","🧁","🥧","🍫","🍬",
-  "🍭","🍮","🍯","🍼","🥛","☕","🫖","🍵","🧃","🥤","🧋","🍶",
-  "🍺","🍻","🥂","🍷","🥃","🍸","🍹","🧉","🍾","🧊",
-  "⚽","🏀","🏈","⚾","🥎","🎾","🏐","🏉","🥏","🎱","🪀","🏓",
-  "🏸","🏒","🏑","🥍","🏏","🪃","⛳","🪁","🏹","🎣","🤿","🥊",
-  "🥋","🎽","🛹","🛼","🛷","⛸️","🥌","🎿","🪂","🏆","🥇","🥈",
-  "🥉","🏅","🎖️","🏵️","🎗️","🎫","🎟️","🎪","🎭","🩰","🎨",
-  "🎬","🎤","🎧","🎼","🎹","🥁","🪇","🎷","🎺","🪗","🎸","🪕",
-  "🎻","🪈","🎲","🎯","🎳","🎮","🕹️","🧩","🪩","🪅","🪆","🧸",
-  "🪄","🎁","🎈","🎏","🎀","🎊","🎉","🎎","🏮","🎐","🧧",
-  "📦","✏️","🖋️","🖊️","🖌️","🖍️","📝","💼","📁","📂","📅",
-  "📆","📈","📉","📊","📋","📌","📍","📎","📏","📐","✂️",
-  "🔒","🔓","🔑","🔨","🪓","⛏️","🛠️","🗡️","⚔️","💣","🛡️",
-  "🔧","🪛","🔩","⚙️","🧰","🧲","🪜","🧪","🧫","🧬","🔬","🔭",
-  "📡","💉","🩹","🩺","🩻","🚪","🛗","🪞","🪟","🛏️","🛋️","🪑",
-  "🚽","🚿","🛁","🪒","🧴","🧹","🧺","🧻","🪣","🧼","🫧","🪥",
-  "🧽","🧯","🛒","⚰️","🪦","⚱️","🧿","🪬","🗿","🪧","🪪",
-  "🚗","🚕","🚙","🚌","🚎","🏎️","🚓","🚑","🚒","🚐","🛻","🚚",
-  "🚛","🚜","🛵","🏍️","🛺","🚲","🛴","🛣️","🛤️","🚦","🚥",
-  "🚧","⚓","⛵","🛶","🚤","🛳️","⛴️","🚢","✈️","🛩️","🛫",
-  "🛬","💺","🚁","🚟","🚠","🚡","🛰️","🚀","🛸","🌍","🌎","🌏",
-  "🌐","🗺️","🧭","🏔️","⛰️","🌋","🗻","🏕️","🏖️","🏜️","🏝️",
-  "🏞️","🏟️","🏛️","🏗️","🧱","🪨","🪵","🏘️","🏚️","🏠","🏡",
-  "🏢","🏣","🏤","🏥","🏦","🏨","🏩","🏪","🏫","🏬","🏭","🏯",
-  "🏰","💒","🗼","🗽","⛪","🕌","🛕","🕍","⛩️","🕋","⛲","⛺",
-  "🌁","🌃","🏙️","🌄","🌅","🌆","🌇","🌉","🎠","🛝","🎡","🎢",
-  "🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘","🌙","🌚","🌛","🌜",
-  "🌝","🌞","⭐","🌟","🌠","☀️","🌤️","⛅","🌥️","☁️","🌦️",
-  "🌧️","⛈️","🌩️","🌨️","❄️","☃️","⛄","🌬️","💧","☔","🌈",
-  "🌪️","🌫️","🌊","⚡","🔥","💡","🔔","🔕","📣","📢","🔊",
-  "🔉","🔈","🎵","🎶","🔍","🔎","💎","🪙","💰","💸","💳",
-  "🛍️","🎵","🎶","💐","🪻","🪷","🌌","🌠","🪐","🌌",
-  "🏁","🚩","🎌","🏴","🏳️","🏳️‍🌈","🏳️‍⚧️","🏴‍☠️"
-];
+    <div class="status" id="status"><div class="srow"><b></b><span id="stext">Connecting...</span><b></b></div><p class="cstatus" id="cstatus" hidden></p></div>
+    <div class="acts" id="acts" aria-live="polite"></div>
+  </header>
 
-      const rand = (min, max) => Math.random() * (max - min) + min;
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  <section class="box pop" id="about">
+    <h2 class="tag notch">About me</h2>
+    <div class="about-intro">
+      <span class="about-label">meow...</span>
+      <h3>Heya, I'm <span class="miixu">Miixu</span>! :3</h3>
+      <p class="about-lead">A tech-nerdy furry from Austria with a passion for cybersecurity, general development and creative projects.</p>
+    </div>
+    <div class="about-details">
+      <p>I'm currently studying Cybersecurity and exploring Artificial Intelligence, programming and the amazing things of space.</p>
+      <p>I also develop Roblox games, combining my love for tech with my creative skills like 3D-Modeling, making Music, UI-Design and more.</p>
+      <p class="about-note"><span class="note-mark" aria-hidden="true">✦</span> I use AI to assist with coding, but my project visuals and assets are ALWAYS created by me and my team, without AI generation involved at all.</p>
+      <p>When I'm not doing tech stuff, you'll probably find me drawing, gaming or working on another idea outside of programming.</p>
+    </div>
+  </section>
 
-      function populate() {
-        field.replaceChildren();
-        const mobile = window.matchMedia("(max-width: 600px)").matches;
-        const count = mobile ? 30 : 58;
+  <section class="box pop" id="discord" hidden>
+    <h2 class="tag notch">Discord</h2>
+    <div class="dp">
+      <img class="dav" id="dav" alt="">
+      <div class="dinfo">
+        <div class="dname" id="dname"></div>
+        <div class="duser" id="duser"></div>
+      </div>
+    </div>
+    <dl class="facts" id="dfacts"></dl>
+  </section>
 
-        for (let i = 0; i < count; i++) {
-          const node = document.createElement("span");
-          const size = mobile ? rand(19, 31) : rand(22, 39);
-          node.className = "emoji";
-          node.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-          node.style.top = `${rand(-4, 100)}%`;
-          node.style.fontSize = `${size}px`;
-          node.style.setProperty("--mobile-size", `${size}px`);
-          node.style.setProperty("--duration", `${rand(18, 42)}s`);
-          node.style.setProperty("--delay", `${rand(-42, 0)}s`);
-          node.style.setProperty("--opacity", rand(.20, .48).toFixed(2));
-          if (reducedMotion) node.style.animation = "none";
-          field.appendChild(node);
-        }
+  <section class="box pop" id="projects">
+    <h2 class="tag notch">What I’m building</h2>
+    <ul class="repos" id="repos"><li><p class="empty">Digging through GitHub...</p></li></ul>
+    <a class="more" href="https://github.com/m1ixu">All on GitHub ▶</a>
+  </section>
+
+  <section class="box lock pop" id="favourites">
+    <h2 class="tag notch">Favourites</h2>
+    <div class="soon"><svg class="clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="h" d="M12 12V8"/><path class="m" d="M12 12V6"/></svg>Coming Soon...</div>
+    <p class="sub">Still ranking things.</p>
+  </section>
+  <section class="box lock pop" id="fursona">
+    <h2 class="tag notch">Fursona</h2>
+    <div class="soon"><svg class="clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="h" d="M12 12V8"/><path class="m" d="M12 12V6"/></svg>Coming Soon...</div>
+    <p class="sub">Still sketching this one.</p>
+  </section>
+  <section class="box lock pop" id="gallery">
+    <h2 class="tag notch">Gallery</h2>
+    <div class="soon"><svg class="clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="h" d="M12 12V8"/><path class="m" d="M12 12V6"/></svg>Coming Soon...</div>
+    <p class="sub">Still finishing the good ones.</p>
+  </section>
+
+  <footer>
+    <a href="/privacy">Privacy</a>
+    <a href="/resources">Resources</a>
+  </footer>
+</main>
+
+<script>
+const CFG = {
+  github: 'm1ixu',
+  discordId: '1467915213398478932',
+  repoCount: 3,
+  gameIcons: true
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https:\/\//.test(u || '') ? esc(u) : '';
+const ago = d => {
+  const s = (Date.now() - new Date(d)) / 1000;
+  if (!(s >= 0)) return 'recently';
+  if (s < 90) return 'just now';
+  let name = 'minute', n = Math.round(s / 60);
+  for (const [sec, u] of [[3600,'hour'],[86400,'day'],[2592000,'month'],[31536000,'year']]) if (s >= sec) { name = u; n = Math.floor(s / sec); }
+  return n + ' ' + name + (n > 1 ? 's' : '') + ' ago';
+};
+const elapsed = ms => { const m = Math.floor(ms / 60000); return m < 1 ? 'just started' : m < 60 ? m + 'm' : Math.floor(m / 60) + 'h ' + (m % 60) + 'm'; };
+
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SPEED = .5;
+  const c = $('scene'), x = c.getContext('2d');
+  const GROUND = 7, TIERS = [[6,0,4,4],[4,4,8,4],[2,8,12,4],[0,12,16,4],[6,16,4,4]];
+  const LIGHTS = ['#ff4d4d', '#ffcf5c', '#5aa9ff', '#4cd07d'];
+  const SPOTS = [[8,3],[6,6],[10,7],[4,10],[8,10],[12,11],[3,14],[7,14],[11,14],[14,14]];
+  const PAL = {R:'#d64545', D:'#8f2630', W:'#f4f1ea', S:'#f2c9a0', G:'#ffcf5c', B:'#8a5a34', A:'#c89a5a', N:'#ff4d4d'};
+  const SLEIGH = ['..........WRR...', '..........SSS...', '.........RRRRR..', '.........RRRRR..', '..GGGGGGGGGGGGG.', '.RRRRRRRRRRRRRR.', '.DDDDDDDDDDDDDD.', '..G..........G..', 'GGGGGGGGGGGGGGGG'];
+  const SDEER = ['......A.A.', '.......AA.', '.BBBBB.BB.', 'BBBBBBBBB.', 'BBBBBBBBBN'];
+  const LEGS = [['.B.B..B.B.', '.B.B..B.B.'], ['B..B.B..B.', 'B..B.B..B.']];
+  const HEART = ['.X.X.', 'XXXXX', 'XXXXX', '.XXX.', '..X..'];
+  let W, H, t = 1, last = 0, moonFlash = 0, smokeT = 0, trailT = 0, stars = [], flakes = [], back = [], front = [], sparkles = [], smoke = [], trail = [], fx = [], shoot = null;
+  const santa = {on: false, x: 0, y0: 0, next: 240, boost: 0}, mouse = {x: -99, y: -99};
+  const deer = {hop: -1, nose: 0}, fox = {st: 'idle', tm: 0}, man = {hat: -1}, cab = {off: 0}, L = {};
+  const r = (px, py, w, h, col) => { x.fillStyle = col; x.fillRect(Math.round(px), Math.round(py), w, h); };
+  const sprite = (rows, ox, oy) => rows.forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] !== '.') r(ox + i, oy + j, 1, 1, PAL[row[i]]); });
+  const puff = (px, py, n, cols, up) => { for (let i = 0; i < n; i++) fx.push({x: px, y: py, vx: (Math.random() - .5) * 1.4, vy: -(Math.random() * 1.2 + up), life: 0, max: 40 + Math.random() * 20, col: cols[i % cols.length]}); };
+
+  const callSanta = () => { if (!santa.on) santa.next = 0; santa.boost = Math.min(420, santa.boost + 240); };
+
+  function resize() {
+    const P = innerWidth < 520 ? 3 : 4;
+    W = Math.ceil(innerWidth / P); H = Math.ceil(innerHeight / P); c.width = W; c.height = H;
+    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    stars = Array.from({length: Math.round(W * H / 700)}, () => ({x: Math.floor(Math.random() * W), y: Math.floor(Math.random() * H * .5), p: Math.random() * 6.28, s: Math.random() * .04 + .01, big: Math.random() < .12}));
+    flakes = Array.from({length: Math.min(90, Math.round(W / 4))}, () => { const z = Math.random(); return {x: Math.random() * W, y: Math.random() * H, z, big: z > .7, v: .12 + z * .45, p: Math.random() * 6.28, s: Math.random() * .02 + .005}; });
+    const row = (gap, spread, big) => { const o = []; for (let px = -8; px < W; px += gap + Math.floor(rnd() * spread)) o.push({x: px, s: rnd() < big ? 2 : 1, ph: Math.floor(rnd() * 4), gift: rnd() < .6, show: 0, open: 0}); return o; };
+    back = row(24, 20, .12); front = row(42, 34, .4);
+    sparkles = Array.from({length: Math.round(W / 8)}, () => ({x: Math.floor(Math.random() * W), y: H - GROUND + Math.floor(Math.random() * 5), p: Math.random() * 6.28}));
+    L.deer = Math.min(Math.round(W * .9), W - 17); L.fox = Math.round(W * .22); L.man = Math.round(W * .12); L.cab = Math.round(W * (W < 200 ? .74 : .8));
+    if (still) frame();
+  }
+
+  function tree(p, base, col, lit) {
+    const s = p.s, px = p.x, top = base - 20 * s, sh = p.show > 0;
+    TIERS.forEach(([tx, ty, tw, th], i) => r(px + tx * s, top + ty * s, tw * s, th * s, i === 4 ? '#07090c' : col));
+    for (let i = 0; i < 4; i++) { const [tx, ty, tw] = TIERS[i]; r(px + tx * s, top + ty * s, tw * s, s, '#e8edf2'); }
+    if (!lit) return;
+    SPOTS.forEach(([lx, ly], i) => {
+      const on = sh || still || ((t >> 4) + i + p.ph) % 3 !== 0, c2 = LIGHTS[(i + p.ph + (sh ? Math.floor(t / 3) : 0)) % 4];
+      x.globalAlpha = on ? 1 : .3; r(px + lx * s, top + ly * s, s, s, c2);
+      if (on) { x.globalAlpha = .16; r(px + lx * s - 1, top + ly * s - 1, s + 2, s + 2, c2); }
+    });
+    x.globalAlpha = sh ? (Math.floor(t / 2) % 2 ? 1 : .4) : (still || (t >> 5) % 2 === 0 ? 1 : .55);
+    const cx = px + 8 * s; r(cx, top - 3, 1, 3, '#ffcf5c'); r(cx - 1, top - 2, 3, 1, '#ffcf5c');
+    x.globalAlpha = 1;
+  }
+  function gift(gx, gy, body, ribbon, open) {
+    r(gx, gy - 3, 4, 3, body); r(gx + 1, gy - 3, 1, 3, ribbon); r(gx, gy - 2, 4, 1, ribbon);
+    r(gx, gy - 4 - (open > 0 ? 2 : 0), 2, 1, ribbon);
+    if (open > 0 && Math.floor(t / 2) % 2) r(gx + 1, gy - 6, 1, 1, '#ffffff');
+  }
+
+  function cabin(cx, gy) {
+    const off = cab.off > 20 ? 1 : cab.off > 0 ? (Math.floor(cab.off) % 6 < 3 ? 1 : 0) : 0;
+    r(cx + 7, gy - 30, 4, 12, '#6b6f78'); r(cx + 6, gy - 31, 6, 1, '#e8edf2');
+    r(cx - 12, gy - 14, 24, 14, '#4a3328');
+    for (let k = 0; k < 14; k += 3) if (k) r(cx - 12, gy - 14 + k, 24, 1, '#3a281f');
+    for (let k = 0; k < 8; k++) { const w2 = 34 - 4 * k, y = gy - 14 - 2 * (k + 1); r(cx - w2 / 2, y, w2, 2, '#a93036'); r(cx - w2 / 2 - 1, y, w2 + 2, 1, '#f1f4f7'); }
+    x.globalAlpha = off ? .1 : (still ? 1 : .82 + .18 * Math.sin(t * .07 + 1));
+    r(cx - 9, gy - 11, 6, 6, '#ffd36b'); r(cx + 3, gy - 11, 6, 6, '#ffd36b');
+    x.globalAlpha = 1;
+    r(cx - 7, gy - 11, 1, 6, '#7a4a2b'); r(cx - 9, gy - 9, 6, 1, '#7a4a2b'); r(cx + 5, gy - 11, 1, 6, '#7a4a2b'); r(cx + 3, gy - 9, 6, 1, '#7a4a2b');
+    r(cx - 2, gy - 8, 4, 8, '#8f2630'); r(cx + 1, gy - 4, 1, 1, '#ffcf5c'); r(cx - 1, gy - 7, 2, 2, '#2f9e5b'); r(cx, gy - 6, 1, 1, '#ff4d4d');
+    for (let k = 0, lx = cx - 14; lx <= cx + 14; lx += 3, k++) {
+      x.globalAlpha = off ? .12 : (still || ((t >> 4) + k) % 3 !== 0 ? 1 : .3); r(lx, gy - 13, 1, 1, LIGHTS[k % 4]);
+    }
+    x.globalAlpha = 1;
+  }
+  function snowman(sx, gy, hatY) {
+    const w = '#f1f4f7';
+    r(sx + 1, gy - 7, 6, 7, w); r(sx, gy - 6, 8, 5, w);
+    r(sx + 2, gy - 12, 4, 6, w); r(sx + 1, gy - 11, 6, 4, w);
+    r(sx + 2, gy - 16, 5, 5, w); r(sx + 3, gy - 17, 3, 7, w);
+    r(sx + 3, gy - 15, 1, 1, '#101317'); r(sx + 5, gy - 15, 1, 1, '#101317'); r(sx + 4, gy - 14, 3, 1, '#ff8c1a');
+    r(sx + 1, gy - 11, 6, 1, '#d64545'); r(sx + 5, gy - 10, 1, 3, '#d64545');
+    r(sx + 3, gy - 20 + hatY, 3, 3, '#101317'); r(sx + 2, gy - 17 + hatY, 5, 1, '#101317');
+    r(sx + 4, gy - 8, 1, 1, '#101317'); r(sx + 4, gy - 5, 1, 1, '#101317');
+  }
+  function deerDraw(ox, base, dir, hopY, nose) {
+    const SW = 15, X = (dx, w) => ox + (dir > 0 ? dx : SW - dx - w), R = (dx, dy, w, h, col) => r(X(dx, w), base + dy + hopY, w, h, col);
+    const B = '#8a5a34', Dk = '#6e4527', An = '#c89a5a';
+    R(0, -9, 1, 2, '#f4f1ea'); R(1, -9, 10, 4, B); R(1, -9, 2, 4, Dk); R(2, -6, 8, 1, '#c9a27a');
+    for (const lx of [2, 4, 8, 10]) { R(lx, -5, 1, 5, Dk); R(lx, -1, 1, 1, '#2a1c14'); }
+    R(10, -12, 2, 4, B); R(11, -14, 4, 3, B); R(11, -15, 1, 1, B);
+    R(12, -14, 1, 1, Math.floor(t) % 260 < 6 ? B : '#101317');
+    R(14, -13, 1, 1, nose > 0 ? '#ff3b3b' : '#2a1c14');
+    R(12, -17, 1, 3, An); R(11, -18, 1, 1, An); R(13, -18, 1, 1, An); R(13, -16, 1, 2, '#a07a44');
+    if (nose > 0) {
+      const a = Math.min(1, nose / 40) * (.85 + .15 * Math.sin(t * .3)), nx = X(14, 1), ny = base - 13 + hopY;
+      x.globalAlpha = .12 * a; r(nx - 4, ny - 4, 9, 9, '#ff3b3b');
+      x.globalAlpha = .28 * a; r(nx - 2, ny - 2, 5, 5, '#ff3b3b');
+      x.globalAlpha = 1;
+    }
+  }
+  function foxDraw(ox, base, dir, yOff, st, tm) {
+    const SW = 18, X = (dx, w) => ox + (dir > 0 ? dx : SW - dx - w), R = (dx, dy, w, h, col) => r(X(dx, w), base + dy + yOff, w, h, col);
+    const O = '#e8762c', Wt = '#f4f1ea', Dk = '#3a2a22';
+    if (st === 'buried') { const wig = Math.floor(tm / 10) % 2; R(8 + wig, -2, 2, 2, O); R(8 + wig, -2, 2, 1, Wt); return; }
+    const sway = Math.round(Math.sin(t * .08));
+    R(0, -7 + sway, 6, 4, O); R(0, -7 + sway, 2, 4, Wt);
+    R(5, -6, 8, 3, O); R(6, -4, 6, 1, Wt);
+    for (const lx of [6, 8, 10, 12]) R(lx, -3, 1, 3, Dk);
+    R(12, -8, 5, 4, O); R(16, -6, 2, 2, O); R(17, -6, 1, 1, Dk); R(13, -5, 4, 1, Wt);
+    R(12, -10, 1, 2, O); R(15, -10, 1, 2, O); R(12, -10, 1, 1, Dk); R(15, -10, 1, 1, Dk); R(14, -7, 1, 1, Dk);
+  }
+  function garland() {
+    const seg = 60;
+    for (let sx = 0, n = 0; sx < W; sx += seg, n++) {
+      for (let i = 0; i <= seg; i++) r(sx + i, 1 + Math.round(Math.sin(Math.PI * i / seg) * 5), 1, 1, '#2b3138');
+      for (let k = 1; k < 10; k++) {
+        const i = k * 6, bx = sx + i, by = 2 + Math.round(Math.sin(Math.PI * i / seg) * 5), on = still || ((t >> 5) + k + n) % 3 !== 0, col = LIGHTS[(k + n) % 4];
+        x.globalAlpha = on ? 1 : .25; r(bx, by, 1, 2, col);
+        if (on) { x.globalAlpha = .14; r(bx - 1, by - 1, 3, 4, col); }
       }
+    }
+    x.globalAlpha = 1;
+  }
 
-      populate();
-      let resizeTimer;
-      window.addEventListener("resize", () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(populate, 180);
-      }, { passive: true });
-    })();
-  </script>
+  function frame(ts) {
+    const dt = last && ts ? Math.min(3, (ts - last) / 16.667) : 1; last = ts || 0;
+    const k = still ? 0 : dt * SPEED; t += k;
+    x.clearRect(0, 0, W, H);
+    const gy = H - GROUND, wind = Math.sin(t * .0035) * .35 + Math.sin(t * .0013 + 1) * .25;
+
+    for (const s of stars) {
+      const a = .35 + .55 * Math.max(0, Math.sin(s.p + t * s.s));
+      x.fillStyle = 'rgba(242,244,247,' + a.toFixed(2) + ')'; x.fillRect(s.x, s.y, 1, 1);
+      if (s.big && a > .6) { x.fillRect(s.x - 1, s.y, 3, 1); x.fillRect(s.x, s.y - 1, 1, 3); }
+    }
+    if (!still && !shoot && Math.random() < .004 * k) shoot = {x: Math.random() * W * .8, y: 8 + Math.random() * H * .25, life: 0};
+    if (shoot) {
+      shoot.life += k;
+      for (let i = 0; i < 6; i++) { x.globalAlpha = Math.max(0, (1 - i / 6) * (1 - shoot.life / 30)); r(shoot.x + shoot.life * 2 - i * 2, shoot.y + shoot.life - i, 2, 1, '#ffffff'); }
+      x.globalAlpha = 1; if (shoot.life > 30) shoot = null;
+    }
+    if (moonFlash > 0) {
+      moonFlash -= k; const rad = 8 + (30 - moonFlash) * .6;
+      x.globalAlpha = Math.max(0, moonFlash / 30); x.fillStyle = '#fff3c4';
+      for (let a = 0; a < 40; a++) { const an = a / 40 * 6.283; x.fillRect(Math.round(W - 22 + Math.cos(an) * rad), Math.round(16 + Math.sin(an) * rad), 1, 1); }
+      x.globalAlpha = 1;
+    }
+    x.fillStyle = '#ece9de';
+    for (let dy = -7; dy <= 7; dy++) for (let dx = -7; dx <= 7; dx++)
+      if (dx * dx + dy * dy <= 49 && (dx - 3) * (dx - 3) + (dy + 2) * (dy + 2) > 36) x.fillRect(W - 22 + dx, 16 + dy, 1, 1);
+
+    for (let i = trail.length - 1; i >= 0; i--) {
+      const q = trail[i]; q.life += k;
+      if (q.life > 45) { trail.splice(i, 1); continue; }
+      x.globalAlpha = (1 - q.life / 45) * .85; r(q.x, q.y, 1, 1, i % 2 ? '#ffcf5c' : '#ffffff');
+    }
+    x.globalAlpha = 1;
+    if (!still) {
+      if (!santa.on) {
+        santa.next -= k;
+        if (santa.next <= 0) { santa.on = true; santa.x = -50; santa.y0 = Math.round(H * (.14 + Math.random() * .1)); }
+      } else {
+        santa.boost = Math.max(0, santa.boost - k); santa.x += .6 * (1 + 3.5 * Math.min(1, santa.boost / 80)) * k;
+        const prog = (santa.x + 50) / (W + 100), ox = Math.round(santa.x), oy = Math.round(santa.y0 - Math.sin(prog * Math.PI) * H * .05 + Math.sin(t * .08) * 1.2);
+        trailT += k; if (trailT >= (santa.boost > 0 ? 1 : 2)) { trailT = 0; trail.push({x: ox, y: oy + 7 + Math.floor(Math.random() * 3), life: 0}); }
+        sprite(SLEIGH, ox, oy); r(ox + 15, oy + 6, 20, 1, '#c89a5a');
+        for (let d = 0; d < 2; d++) { const f = ((Math.floor(t * (santa.boost > 0 ? 2.5 : 1)) >> 3) + d) & 1, dx = ox + 22 + d * 12, dy = oy + 2 - f; sprite(SDEER, dx, dy); sprite(LEGS[f], dx, dy + 5); }
+        if (ox > W + 10) { santa.on = false; santa.boost = 0; santa.next = 900 + Math.random() * 750; }
+      }
+    }
+
+    for (const p of back) tree(p, gy + 1, '#222a34', false);
+    if (cab.off > 0) cab.off -= k;
+    cabin(L.cab, gy);
+    let hatY = 0;
+    if (man.hat >= 0) { man.hat += k; hatY = -Math.round(Math.sin(Math.min(1, man.hat / 40) * Math.PI) * 10); if (man.hat >= 40) man.hat = -1; }
+    snowman(L.man, gy, hatY);
+
+    r(0, gy, W, GROUND, '#a3adb9'); r(0, gy, W, GROUND - 2, '#d6dce3');
+    x.fillStyle = '#f1f4f7';
+    for (let i = 0; i < W; i++) { const bump = (i * 7 + (i >> 2) * 13) % 5 === 0 ? 1 : 0; x.fillRect(i, gy - bump, 1, 1 + bump); }
+    x.globalAlpha = cab.off > 20 ? .03 : .1; r(L.cab - 10, gy, 8, 3, '#ffd36b'); r(L.cab + 3, gy, 8, 3, '#ffd36b'); x.globalAlpha = 1;
+    for (const q of sparkles) { x.fillStyle = 'rgba(255,255,255,' + (.25 + .6 * Math.max(0, Math.sin(q.p + t * .05))).toFixed(2) + ')'; x.fillRect(q.x, q.y, 1, 1); }
+
+    for (const p of front) {
+      if (p.show > 0) p.show -= k;
+      if (p.open > 0) p.open -= k;
+      tree(p, H - 1, '#0f1a15', true);
+      if (p.gift) { gift(p.x + 17 * p.s, gy + 3, '#d64545', '#ffcf5c', p.open); gift(p.x + 21 * p.s + 1, gy + 3, '#2f9e5b', '#f4f1ea', p.open); }
+    }
+
+    const dDir = mouse.x < 0 ? -1 : (mouse.x >= L.deer + 7 ? 1 : -1), fDir = mouse.x < 0 ? 1 : (mouse.x >= L.fox + 9 ? 1 : -1);
+    let hopY = 0;
+    if (deer.hop >= 0) { deer.hop += k; hopY = -Math.round(Math.sin(Math.min(1, deer.hop / 36) * Math.PI) * 9); if (deer.hop >= 36) deer.hop = -1; }
+    if (deer.nose > 0) deer.nose -= k;
+    deerDraw(L.deer, gy + 2, dDir, hopY, deer.nose);
+    let fy = 0;
+    if (fox.st !== 'idle') {
+      fox.tm += k;
+      if (fox.st === 'jump') { fy = -Math.round(Math.sin(Math.min(1, fox.tm / 40) * Math.PI) * 12); if (fox.tm >= 40) { fox.st = 'buried'; fox.tm = 0; puff(L.fox + 9, gy, 16, ['#ffffff', '#d6dce3'], .5); } }
+      else if (fox.st === 'buried') { if (fox.tm >= 70) { fox.st = 'pop'; fox.tm = 0; puff(L.fox + 9, gy, 16, ['#ffffff', '#d6dce3'], .8); } }
+      else if (fox.st === 'pop') { fy = -Math.round(Math.sin(Math.min(1, fox.tm / 26) * Math.PI) * 8); if (fox.tm >= 26) { fox.st = 'idle'; fox.tm = 0; } }
+    }
+    foxDraw(L.fox, gy + 2, fDir, fy, fox.st, fox.tm);
+
+    if (!still) { smokeT += k; if (smokeT >= 16) { smokeT = 0; smoke.push({x: L.cab + 8, y: gy - 33, life: 0, p: Math.random() * 6}); } }
+    smoke = smoke.filter(q => q.life < 150);
+    for (const q of smoke) {
+      q.life += k; q.y -= .13 * k; q.x += (Math.sin(q.life * .05 + q.p) * .08 + wind * .1) * k;
+      x.fillStyle = 'rgba(205,210,218,' + (.38 * (1 - q.life / 150)).toFixed(2) + ')';
+      const z = q.life < 55 ? 1 : 2; x.fillRect(Math.round(q.x), Math.round(q.y), z, z);
+    }
+    for (let i = fx.length - 1; i >= 0; i--) {
+      const q = fx[i]; q.life += k; q.x += (q.vx || 0) * k; q.y += q.vy * k;
+      if (!q.heart) q.vy += .03 * k;
+      if (q.life > q.max) { fx.splice(i, 1); continue; }
+      x.globalAlpha = Math.min(1, (1 - q.life / q.max) * 1.4);
+      if (q.heart) HEART.forEach((row, j) => { for (let a = 0; a < 5; a++) if (row[a] === 'X') r(q.x + a, q.y + j, 1, 1, '#ff4d6d'); });
+      else r(q.x, q.y, 1, 1, q.col);
+    }
+    x.globalAlpha = 1;
+
+    for (const f of flakes) {
+      if (!still) {
+        f.y += f.v * k; f.p += f.s * k; f.x += (Math.sin(f.p) * .08 + wind * (.2 + f.z * .8)) * k;
+        if (f.y > H) { f.y = -2; f.x = Math.random() * W; }
+        if (f.x > W) f.x = 0; else if (f.x < 0) f.x = W;
+      }
+      x.fillStyle = 'rgba(255,255,255,' + (.35 + f.z * .6).toFixed(2) + ')';
+      const sz = f.big ? 2 : 1; x.fillRect(Math.round(f.x), Math.round(f.y), sz, sz);
+    }
+    garland();
+    if (!still) requestAnimationFrame(frame);
+  }
+
+  const inBox = (px, py, bx, by, bw, bh) => px >= bx && px < bx + bw && py >= by && py < by + bh;
+  function whatsAt(px, py) {
+    const gy = H - GROUND;
+    if (inBox(px, py, L.deer - 2, gy - 19, 19, 24)) return ['deer'];
+    if (fox.st !== 'buried' && inBox(px, py, L.fox - 2, gy - 10, 22, 14)) return ['fox'];
+    if ((px - (W - 22)) ** 2 + (py - 16) ** 2 <= 100) return ['moon'];
+    if (inBox(px, py, L.man - 2, gy - 22, 12, 24)) return ['man'];
+    if (inBox(px, py, L.cab - 17, gy - 33, 34, 34)) return ['cabin'];
+    for (const p of front) if (p.gift) for (const gx of [p.x + 17 * p.s, p.x + 21 * p.s + 1]) if (inBox(px, py, gx - 2, gy - 5, 8, 10)) return ['gift', p];
+    for (const p of front) if (inBox(px, py, p.x, H - 1 - 20 * p.s - 3, 16 * p.s, 20 * p.s + 3)) return ['tree', p];
+    return null;
+  }
+  function poke(hit, px, py) {
+    if (!hit) return;
+    const [n, o] = hit, gy = H - GROUND;
+    if (n === 'deer') { if (deer.hop < 0) deer.hop = 0; deer.nose = 220; fx.push({heart: true, x: L.deer + 5, y: gy - 24, vx: 0, vy: -.25, life: 0, max: 60}); }
+    else if (n === 'fox') { if (fox.st === 'idle') { fox.st = 'jump'; fox.tm = 0; } }
+    else if (n === 'moon') { callSanta(); moonFlash = 30; puff(W - 22, 16, 14, ['#ffffff', '#ffcf5c'], 0); }
+    else if (n === 'man') { if (man.hat < 0) man.hat = 0; puff(L.man + 4, gy - 18, 8, ['#ffffff'], .4); }
+    else if (n === 'cabin') { cab.off = 160; for (let i = 0; i < 6; i++) smoke.push({x: L.cab + 8 + (i % 2), y: gy - 33 - i * 2, life: 0, p: Math.random() * 6}); }
+    else if (n === 'gift') { o.open = 90; puff(px, py, 18, LIGHTS.concat(['#ffffff']), .6); }
+    else if (n === 'tree') { o.show = 170; }
+  }
+  const bgHit = el => el === document.documentElement || el === document.body || el.tagName === 'MAIN' || el.id === 'hero' || el.tagName === 'FOOTER';
+  if (!still) {
+    document.addEventListener('pointermove', e => {
+      mouse.x = e.clientX / innerWidth * W; mouse.y = e.clientY / innerHeight * H;
+      document.body.style.cursor = bgHit(e.target) && whatsAt(mouse.x, mouse.y) ? 'pointer' : '';
+    });
+    document.addEventListener('pointerdown', e => {
+      if (!bgHit(e.target)) return;
+      const px = e.clientX / innerWidth * W, py = e.clientY / innerHeight * H;
+      poke(whatsAt(px, py), px, py);
+    });
+  }
+  if (!still) document.addEventListener('name-burst', e => {
+    const d = e.detail;
+    puff(d.x / innerWidth * W, d.y / innerHeight * H, 34, LIGHTS.concat(['#ffffff', '#ffffff']), .9);
+    if (d.santa) callSanta();
+  });
+  addEventListener('resize', resize); resize(); if (!still) requestAnimationFrame(frame);
+})();
+
+const LANG = {JavaScript:'#f1e05a',TypeScript:'#3178c6',Python:'#3572A5',Luau:'#00a2ff',Lua:'#6f7fff',HTML:'#e34c26',CSS:'#a07cff','C#':'#4fb53a','C++':'#f34b7d',C:'#8a8a8a',Java:'#b07219',Rust:'#dea584',Go:'#00ADD8',Shell:'#89e051'};
+function showRepos(list) {
+  $('repos').innerHTML = list.length ? list.map(r => `
+    <li>
+      <a class="n" href="${safeUrl(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>
+      ${r.desc ? `<p class="d">${esc(r.desc)}</p>` : ''}
+      ${r.msg ? `<div class="c">${esc(r.msg)}</div>` : ''}
+      <div class="m">
+        ${r.lang ? `<span><i style="background:${LANG[r.lang] || '#dff3ff'}"></i>${esc(r.lang)}</span>` : ''}
+        ${r.stars ? `<span>★ ${+r.stars}</span>` : ''}
+        <span>Updated ${ago(r.pushed)}</span>
+      </div>
+    </li>`).join('') : '<li><p class="empty">Nothing public yet. Give me a minute.</p></li>';
+}
+async function loadRepos() {
+  const key = 'gh3:' + CFG.github; let cache = null;
+  try { cache = JSON.parse(localStorage.getItem(key)); } catch (e) {}
+  const save = v => { try { localStorage.setItem(key, JSON.stringify({t: Date.now(), v})); } catch (e) {} };
+  if (cache && Array.isArray(cache.v)) { showRepos(cache.v); if (Date.now() - cache.t < 18e5) return; }
+  try {
+    const r = await fetch(`https://api.github.com/users/${encodeURIComponent(CFG.github)}/repos?sort=pushed&per_page=30`);
+    if (!r.ok) throw new Error(r.status === 403 || r.status === 429 ? 'GitHub rate limit reached, try again later' : r.status === 404 ? 'GitHub user "' + CFG.github + '" not found' : 'GitHub answered with ' + r.status);
+    const list = (await r.json())
+      .filter(x => !x.fork && !x.archived && x.name.toLowerCase() !== CFG.github.toLowerCase())
+      .slice(0, CFG.repoCount)
+      .map(x => ({name: x.name, url: x.html_url, desc: x.description, lang: x.language, stars: x.stargazers_count, pushed: x.pushed_at}));
+    showRepos(list); save(list);
+
+    await Promise.all(list.map(async x => {
+      try {
+        const c = await fetch(`https://api.github.com/repos/${encodeURIComponent(CFG.github)}/${encodeURIComponent(x.name)}/commits?per_page=1`);
+        if (c.ok) { const j = await c.json(); x.msg = ((j[0] && j[0].commit.message) || '').split('\n')[0]; }
+      } catch (e) {}
+    }));
+    showRepos(list); save(list);
+  } catch (e) {
+    console.error('GitHub load failed:', e);
+    if (cache) return;
+    const why = e instanceof TypeError ? 'The browser blocked the request to api.github.com (sandboxed preview, ad blocker or offline)' : e.message;
+    $('repos').innerHTML = `<li><p class="empty">Couldn’t reach GitHub right now.</p><p class="err">${esc(why)}</p></li>`;
+  }
+}
+loadRepos();
+
+const STATUS = {online: 'Online', idle: 'Away', dnd: 'Do not disturb', offline: 'Offline'};
+const VERB = {0: 'Playing', 1: 'Streaming', 2: 'Listening to', 3: 'Watching', 5: 'Competing in'};
+let presence = null;
+const actImg = a => {
+  const l = a.assets && a.assets.large_image; if (!l) return '';
+  if (l.startsWith('mp:external/')) return 'https://media.discordapp.net/external/' + l.slice(12);
+  if (l.startsWith('mp:')) return 'https://media.discordapp.net/' + l.slice(3);
+  return a.application_id ? `https://cdn.discordapp.com/app-assets/${a.application_id}/${l}.png` : '';
+};
+const GAMEPAD = '<svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 3h14v6h-2v1h-3V9H6v1H3V9H1Z"/><path fill="#12201b" d="M4 4h1v3H4ZM3 5h3v1H3ZM10 4h1v1h-1ZM12 6h1v1h-1Z"/></svg>';
+const iconCache = {};
+try { Object.assign(iconCache, JSON.parse(localStorage.getItem('appicons1')) || {}); } catch (e) {}
+async function appIcon(id) {
+  if (id in iconCache) return iconCache[id];
+  try {
+    const r = await fetch('https://discord.com/api/v10/applications/' + encodeURIComponent(id) + '/rpc');
+    if (r.status === 404) iconCache[id] = '';
+    else if (r.ok) { const j = await r.json(); iconCache[id] = j.icon ? `https://cdn.discordapp.com/app-icons/${id}/${j.icon}.png?size=128` : ''; }
+    else return '';
+  } catch (e) { return ''; }
+  try { localStorage.setItem('appicons1', JSON.stringify(iconCache)); } catch (e) {}
+  return iconCache[id];
+}
+const placeholder = () => Object.assign(document.createElement('div'), {className: 'noart', innerHTML: GAMEPAD});
+function gameArt(a) {
+  const rich = safeUrl(actImg(a));
+  if (rich) return `<img data-game="1" src="${rich}" alt="" loading="lazy">`;
+  const id = /^\d+$/.test(a.application_id || '') ? a.application_id : '';
+  const cached = id && safeUrl(iconCache[id]);
+  if (cached) return `<img data-game="1" src="${cached}" alt="" loading="lazy">`;
+  return `<div class="noart"${id && !(id in iconCache) ? ` data-app="${id}"` : ''}>${GAMEPAD}</div>`;
+}
+function hydrateIcons() {
+  $('acts').querySelectorAll('[data-app]').forEach(el => appIcon(el.dataset.app).then(url => {
+    if (!url || !el.isConnected) return;
+    const img = new Image(); img.alt = ''; img.dataset.game = '1';
+    img.onload = () => { if (el.isConnected) el.replaceWith(img); };
+    img.src = url;
+  }));
+}
+$('acts').addEventListener('error', e => { const el = e.target; if (el.tagName === 'IMG' && el.dataset.game) el.replaceWith(placeholder()); }, true);
+
+function renderProfile(d) {
+  const cs = (d.activities || []).find(a => a.type === 4 && (a.state || a.emoji)), cel = $('cstatus');
+  if (cs) {
+    const e = cs.emoji;
+    const em = e ? (e.id && /^\d+$/.test(e.id) ? `<img src="https://cdn.discordapp.com/emojis/${e.id}.${e.animated ? 'gif' : 'png'}?size=32" alt="">` : e.name ? `<span>${esc(e.name)}</span>` : '') : '';
+    cel.innerHTML = em + (cs.state ? `<span class="ct">${esc(cs.state)}</span>` : ''); cel.hidden = false;
+  } else cel.hidden = true;
+
+  const u = d.discord_user; if (!u || !/^\d+$/.test(u.id || '')) return;
+  const ext = u.avatar && u.avatar.startsWith('a_') ? 'gif' : 'png';
+  const dflt = (() => { try { return Number((BigInt(u.id) >> 22n) % 6n); } catch (e) { return 0; } })();
+  $('dav').src = u.avatar && /^[\w]+$/.test(u.avatar) ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${ext}?size=128` : `https://cdn.discordapp.com/embed/avatars/${dflt}.png`;
+  $('dname').textContent = u.display_name || u.global_name || u.username;
+  const g = u.primary_guild, tag = g && g.identity_enabled !== false && g.tag;
+  const gb = tag && /^\d+$/.test(g.identity_guild_id || '') && /^\w+$/.test(g.badge || '') ? `<img src="https://cdn.discordapp.com/clan-badges/${g.identity_guild_id}/${g.badge}.png?size=32" alt="" onerror="this.remove()">` : '';
+  $('duser').innerHTML = `<span>@${esc(u.username)}</span>` + (tag ? `<span class="guild">${gb}${esc(tag)}</span>` : '');
+  const plat = [d.active_on_discord_desktop && 'Desktop', d.active_on_discord_mobile && 'Mobile', d.active_on_discord_web && 'Browser'].filter(Boolean);
+  const rows = [];
+  rows.push(['Active on', plat.length ? plat.join(', ') : 'Not online right now']);
+  $('dfacts').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  $('discord').hidden = false;
+}
+
+function renderPresence(d) {
+  presence = d;
+  const st = STATUS[d.discord_status] ? d.discord_status : 'offline';
+  $('hero').dataset.status = st; $('status').title = '';
+  $('stext').textContent = STATUS[st];
+  renderProfile(d);
+  const rows = [];
+  if (d.listening_to_spotify && d.spotify) {
+    const s = d.spotify, art = safeUrl(s.album_art_url), link = s.track_id ? 'https://open.spotify.com/track/' + encodeURIComponent(s.track_id) : '';
+    rows.push(`<div class="act notch pop">${art ? `<img src="${art}" alt="" loading="lazy">` : '<div class="noart"></div>'}
+      <div class="txt"><span class="verb">Listening to Spotify</span>
+      ${link ? `<a class="t" href="${link}" target="_blank" rel="noopener">${esc(s.song)}</a>` : `<span class="t">${esc(s.song)}</span>`}
+      <span class="s">${esc(s.artist)}</span>
+      <div class="bar"><i data-start="${s.timestamps.start}" data-end="${s.timestamps.end}"></i></div></div></div>`);
+  }
+  for (const a of d.activities || []) {
+    if (a.type === 4 || a.name === 'Spotify') continue;
+    const art = CFG.gameIcons ? gameArt(a) : '';
+    rows.push(`<div class="act notch pop">${art}
+      <div class="txt"><span class="verb">${VERB[a.type] || 'Playing'}</span><span class="t">${esc(a.name)}</span>
+      ${a.details ? `<span class="s">${esc(a.details)}</span>` : ''}${a.state ? `<span class="s">${esc(a.state)}</span>` : ''}
+      ${a.timestamps && a.timestamps.start ? `<span class="s" data-since="${a.timestamps.start}"></span>` : ''}</div></div>`);
+  }
+  $('acts').innerHTML = rows.slice(0, 5).join('');
+  hydrateIcons();
+  tick();
+}
+function tick() {
+  const now = Date.now();
+  document.querySelectorAll('[data-since]').forEach(e => e.textContent = elapsed(now - e.dataset.since));
+  document.querySelectorAll('.bar i').forEach(e => {
+    const s = +e.dataset.start, n = +e.dataset.end;
+    e.style.width = Math.min(100, Math.max(0, (now - s) / (n - s) * 100)) + '%';
+  });
+}
+setInterval(tick, 1000);
+(function lanyard() {
+  const unavailable = (short, why) => { $('stext').textContent = short; $('status').title = why; };
+  if (!/^\d{15,22}$/.test(CFG.discordId)) { unavailable('Status unavailable', 'Add your Discord user ID in the config.'); return; }
+  let live = false, ws, hb, delay = 3000;
+  const rest = () => fetch('https://api.lanyard.rest/v1/users/' + CFG.discordId)
+    .then(r => r.json())
+    .then(j => { if (j.success) renderPresence(j.data); else unavailable('Not tracked yet', 'Join the Lanyard Discord server (discord.gg/lanyard) and stay in it.'); })
+    .catch(e => { console.error('Lanyard failed:', e); if (!presence) unavailable('Status unavailable', 'The browser blocked the request to api.lanyard.rest.'); });
+  rest();
+  const connect = () => {
+    try { ws = new WebSocket('wss://api.lanyard.rest/socket'); } catch (e) { return; }
+    ws.onmessage = e => {
+      const m = JSON.parse(e.data);
+      if (m.op === 1) {
+        ws.send(JSON.stringify({op: 2, d: {subscribe_to_id: CFG.discordId}}));
+        hb = setInterval(() => ws.readyState === 1 && ws.send(JSON.stringify({op: 3})), m.d.heartbeat_interval);
+      } else if (m.op === 0 && m.d) {
+        const d = m.d.discord_status ? m.d : m.d[CFG.discordId];
+        if (d) { live = true; delay = 3000; renderPresence(d); }
+      }
+    };
+    ws.onclose = () => { live = false; clearInterval(hb); setTimeout(connect, delay); delay = Math.min(delay * 2, 60000); };
+  };
+  connect();
+  setInterval(() => { if (!live) rest(); }, 20000);
+})();
+(() => {
+  const el = $('name'), em = el.querySelector('.em'), EMOJI = ['❄️', '🎄', '🎅', '⭐', '🎁', '☃️'];
+  let n = 0, clicks = 0, waveT = 0, resetT = 0;
+  const go = () => {
+    em.textContent = EMOJI[++n % EMOJI.length];
+    el.classList.remove('wave'); void el.offsetWidth; el.classList.add('wave');
+    clearTimeout(waveT); waveT = setTimeout(() => el.classList.remove('wave'), 1000);
+    const b = el.getBoundingClientRect(), call = ++clicks >= 5;
+    document.dispatchEvent(new CustomEvent('name-burst', {detail: {x: b.left + b.width / 2, y: b.top + b.height / 2, santa: call}}));
+    if (call) clicks = 0;
+    clearTimeout(resetT); resetT = setTimeout(() => { clicks = 0; }, 2500);
+  };
+  el.addEventListener('click', go);
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+})();
+</script>
 </body>
 </html>
