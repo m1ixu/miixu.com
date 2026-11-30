@@ -19,7 +19,7 @@
   --lab:"Silkscreen","Pixelify Sans",monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;background:#D6DBE2}
+html{-webkit-text-size-adjust:100%;background:#2a313b}
 body{
   min-height:100vh;min-height:100dvh;background:transparent;color:var(--text);
   font-family:var(--pix);font-size:1.1rem;line-height:1.5;overflow-x:hidden;
@@ -170,11 +170,17 @@ footer a:hover{color:var(--accent)}
 footer a:hover::before{visibility:visible}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Safari only: fade the sky to black at the bottom */
+html.is-safari{background:#000}
+.safari-fade{display:none}
+html.is-safari .safari-fade{display:block;position:fixed;left:0;right:0;top:calc(100vh - 180px);top:calc(100lvh - 180px);height:180px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),#000)}
 </style>
 </head>
 <body>
 
+<script>(function(){var u=navigator.userAgent;if(/Safari/.test(u)&&!/Chrome|Chromium|CriOS|FxiOS|EdgiOS|EdgA|Edg\/|OPR|OPiOS|Android/.test(u))document.documentElement.classList.add('is-safari')})();</script>
 <div class="sky" aria-hidden="true"></div>
+<div class="safari-fade" aria-hidden="true"></div>
 <canvas id="scene" class="scene" aria-hidden="true"></canvas>
 
 <main>
@@ -236,12 +242,12 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
   <section class="box lock pop" id="favourites">
     <h2 class="tag notch">Feed</h2>
     <div class="soon"><svg class="clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="h" d="M12 12V8"/><path class="m" d="M12 12V6"/></svg>Coming Soon...</div>
-    <p class="sub">Still gathering required APIs.</p>
+    <p class="sub">Still getting required APIs.</p>
   </section>
   <section class="box lock pop" id="fursona">
     <h2 class="tag notch">Fursona</h2>
     <div class="soon"><svg class="clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="h" d="M12 12V8"/><path class="m" d="M12 12V6"/></svg>Coming Soon...</div>
-    <p class="sub">Still finalising this one.</p>
+    <p class="sub">Still finslising this one.</p>
   </section>
   <section class="box lock pop" id="gallery">
     <h2 class="tag notch">Gallery</h2>
